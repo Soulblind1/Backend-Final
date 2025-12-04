@@ -1,0 +1,40 @@
+package com.example.barbershop.entities;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "historico_usuario")
+public class hitoricoUsuario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    
+    @Column(name = "s_data_anterior", columnDefinition = "TEXT")
+    private String dataAnterior;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "c_usu_alta")
+    private usuario usuarioAlta;
+    
+    @CreationTimestamp
+    @Column(name = "f_alta", updatable = false)
+    private LocalDateTime fechaAlta;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "c_usu_actualiza")
+    private usuario usuarioActualiza;
+    
+    @UpdateTimestamp
+    @Column(name = "f_actualiza")
+    private LocalDateTime fechaActualiza;
+    
+    @Column(name = "c_activo", length = 1)
+    private String activo = "S";
+}
